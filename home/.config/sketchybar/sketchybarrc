@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+#
+# SketchyBar config - a floating, translucent, rounded status bar. No window manager.
+# Left:  Apple glyph + name of the frontmost app.
+# Right: clock, volume, battery, RAM, CPU (each with its own icon).
+
+CONFIG_DIR="$HOME/.config/sketchybar"
+PLUGIN_DIR="$CONFIG_DIR/plugins"
+
+source "$CONFIG_DIR/colors.sh"
+
+# --- bar appearance: floating pill ----------------------------------------
+sketchybar --bar \
+  height=30 \
+  position=top \
+  sticky=on \
+  y_offset=8 \
+  margin=10 \
+  corner_radius=10 \
+  border_width=2 \
+  border_color="$BORDER" \
+  blur_radius=40 \
+  padding_left=10 \
+  padding_right=10 \
+  color="$BAR_COLOR"
+
+# --- shared defaults for every item ---------------------------------------
+sketchybar --default \
+  icon.font="FiraCode Nerd Font:Bold:15.0" \
+  icon.color="$TEXT" \
+  icon.padding_left=6 \
+  icon.padding_right=4 \
+  label.font="FiraCode Nerd Font:Bold:13.0" \
+  label.color="$TEXT" \
+  label.padding_left=4 \
+  label.padding_right=6 \
+  padding_left=3 \
+  padding_right=3
+
+# --- left side -------------------------------------------------------------
+sketchybar --add item apple left \
+  --set apple \
+  icon="󰀵" \
+  icon.color="$PURPLE" \
+  icon.font="FiraCode Nerd Font:Bold:16.0" \
+  label.drawing=off
+
+sketchybar --add item front_app left \
+  --set front_app \
+  icon.drawing=off \
+  label.color="$BLUE" \
+  script="$PLUGIN_DIR/front_app.sh" \
+  --subscribe front_app front_app_switched
+
+# --- right side (added right-to-left) -------------------------------------
+sketchybar --add item clock right \
+  --set clock \
+  icon="󰥔" \
+  icon.color="$PURPLE" \
+  update_freq=10 \
+  script="$PLUGIN_DIR/clock.sh"
+
+sketchybar --add item volume right \
+  --set volume \
+  icon="󰕾" \
+  icon.color="$TEAL" \
+  script="$PLUGIN_DIR/volume.sh" \
+  --subscribe volume volume_change
+
+sketchybar --add item battery right \
+  --set battery \
+  icon="󰁹" \
+  update_freq=120 \
+  script="$PLUGIN_DIR/battery.sh" \
+  --subscribe battery system_woke power_source_change
+
+sketchybar --add item ram right \
+  --set ram \
+  icon="󰍛" \
+  icon.color="$MAGENTA" \
+  update_freq=5 \
+  script="$PLUGIN_DIR/ram.sh"
+
+sketchybar --add item cpu right \
+  --set cpu \
+  icon="󰻠" \
+  icon.color="$YELLOW" \
+  update_freq=5 \
+  script="$PLUGIN_DIR/cpu.sh"
+
+# --- go --------------------------------------------------------------------
+sketchybar --update

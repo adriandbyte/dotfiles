@@ -1,0 +1,18 @@
+{
+  "name": "dotfiles",
+  "owner": {
+    "name": "dotfiles"
+  },
+  "plugins": [
+    {
+      "name": "craftzdog",
+      "source": "./plugins/craftzdog",
+      "description": "Recreation of craftzdog's private skills used by his dotfiles (e.g. /craftzdog:commit for claude_commit)"
+    },
+    {
+      "name": "dotfiles",
+      "source": "./plugins/dotfiles",
+      "description": "Skills for managing this workstation's dotfiles (e.g. /dotfiles:set-font to switch the font everywhere)"
+    }
+  ]
+}

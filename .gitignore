@@ -1,0 +1,23 @@
+# herdr runtime artifacts (regenerated at runtime; never commit)
+home/.config/herdr/*.log
+home/.config/herdr/session.json
+home/.config/herdr/session-history.json
+home/.config/herdr/release-notes.json
+home/.config/herdr/*.sock
+
+# macOS + nix build noise
+.DS_Store
+result
+result-*
+
+# no-mistakes local validation state - never commit in this public repo
+.no-mistakes/
+
+# nvim: vim.pack lockfile and machine-local plugins
+home/.config/nvim/nvim-pack-lock.json
+home/.config/nvim/lua/craftzdog/plugins/local.lua
+
+# tmux plugins (installed by tpm), lazygit and fish runtime state
+home/.config/tmux/plugins/
+home/.config/lazygit/state.yml
+home/.config/lazygit/github_pull_requests.json

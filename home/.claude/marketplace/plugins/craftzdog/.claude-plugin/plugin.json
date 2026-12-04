@@ -1,0 +1,5 @@
+{
+  "name": "craftzdog",
+  "version": "1.0.0",
+  "description": "Recreation of craftzdog's private skills used by his dotfiles (e.g. /craftzdog:commit for claude_commit)"
+}

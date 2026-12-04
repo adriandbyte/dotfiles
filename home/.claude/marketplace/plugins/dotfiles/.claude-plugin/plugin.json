@@ -1,0 +1,5 @@
+{
+  "name": "dotfiles",
+  "version": "1.0.0",
+  "description": "Skills for managing this workstation's dotfiles (e.g. /dotfiles:set-font to switch the font everywhere)"
+}
