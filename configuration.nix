@@ -58,7 +58,7 @@
     casks = [
       "wezterm"
       "ghostty"
-      "font-plemol-jp-nf"
+      "font-plemol-jp-nf" # the font everything renders in (ghostty, wezterm, sketchybar)
       "claude-code"
     ];
   };

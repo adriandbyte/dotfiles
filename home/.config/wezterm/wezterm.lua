@@ -26,7 +26,7 @@ config.color_schemes = {
 config.color_scheme = "Solarized Dark - Vivid"
 
 -- La fuente de craftzdog: PlemolJP Console NF ya trae los glifos Nerd Font.
-local FONT = "FiraCode Nerd Font"
+local FONT = "PlemolJP Console NF"
 
 config.font = wezterm.font(FONT, { weight = "Regular" })
 config.font_rules = {

@@ -25,8 +25,8 @@ in
     btop
     tree
     pi-coding-agent  # `pi` ai coding agent (pi.dev)
-    # the font everything renders in
-    nerd-fonts.fira-code       # ghostty, wezterm, sketchybar (set with /dotfiles:set-font)
+    # extra Nerd Fonts to try with /dotfiles:set-font (active font: font-plemol-jp-nf cask in configuration.nix)
+    nerd-fonts.fira-code
     nerd-fonts.jetbrains-mono
   ];
   fonts.fontconfig.enable = true;
